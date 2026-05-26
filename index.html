@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Semanal Nutricional — Andrés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a0a0b;
+    color: #e8e8ea;
+    line-height: 1.6;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 40px 20px;
+  }
+  .hero .label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8b8b95;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff 0%, #84d987 50%, #5bb35e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: #a8a8b0;
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Reglas */
+  .rules {
+    background: linear-gradient(180deg, rgba(132,217,135,0.05) 0%, rgba(132,217,135,0.02) 100%);
+    border: 1px solid rgba(132,217,135,0.15);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+  .rules h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #84d987;
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .rule {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #c8c8d0;
+  }
+  .rule-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(132,217,135,0.15);
+    color: #84d987;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Estructura tipo */
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    margin-top: 20px;
+  }
+  .structure {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 60px;
+  }
+  .meal-slot {
+    background: #141416;
+    border: 1px solid #25252a;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.2s;
+  }
+  .meal-slot:hover { border-color: #84d987; transform: translateY(-2px); }
+  .meal-slot .icon { font-size: 24px; margin-bottom: 10px; }
+  .meal-slot .name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .meal-slot .time {
+    font-size: 12px;
+    color: #84d987;
+    font-weight: 500;
+  }
+
+  /* Días */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+  .day {
+    background: #141416;
+    border: 1px solid #25252a;
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.2s;
+  }
+  .day:hover { border-color: #3a3a42; }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #25252a;
+  }
+  .day-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .day-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #84d987, #5bb35e);
+    color: #0a0a0b;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .meal {
+    margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+  .meal:last-child { margin-bottom: 0; }
+  .meal-label {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #84d987;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .meal-content {
+    color: #c8c8d0;
+    line-height: 1.5;
+  }
+
+  /* Lista de compras */
+  .shopping {
+    background: #141416;
+    border: 1px solid #25252a;
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 40px;
+  }
+  .shopping-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .shop-cat h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #84d987;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .shop-cat ul {
+    list-style: none;
+  }
+  .shop-cat li {
+    font-size: 14px;
+    color: #c8c8d0;
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .shop-cat li::before {
+    content: '○';
+    position: absolute;
+    left: 0;
+    color: #5bb35e;
+  }
+
+  /* Pendientes */
+  .pending {
+    background: linear-gradient(180deg, rgba(255,200,87,0.05) 0%, rgba(255,200,87,0.02) 100%);
+    border: 1px solid rgba(255,200,87,0.2);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .pending h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    color: #ffc857;
+    margin-bottom: 16px;
+  }
+  .pending ul {
+    list-style: none;
+  }
+  .pending li {
+    font-size: 14px;
+    color: #c8c8d0;
+    padding: 8px 0 8px 24px;
+    position: relative;
+  }
+  .pending li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #ffc857;
+    font-weight: 700;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #25252a;
+    color: #6a6a72;
+    font-size: 12px;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 20px 14px; }
+    .rules, .shopping, .pending { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="label">Plan Nutricional · Reunión 1 · 22 May 2026</div>
+    <h1>Plan Semanal<br>Nutrición Andrés</h1>
+    <p>Estructura armada en base a las recomendaciones de Sofía Benassati. 4 comidas + colación con foco en sostener energía, masa muscular y hábitos saludables.</p>
+  </div>
+
+  <div class="rules">
+    <h2>Reglas base de Sofía</h2>
+    <div class="rules-grid">
+      <div class="rule"><div class="rule-num">1</div><div>4 comidas + 1 colación a media mañana</div></div>
+      <div class="rule"><div class="rule-num">2</div><div>Ensalada cruda como entrada todos los días</div></div>
+      <div class="rule"><div class="rule-num">3</div><div>Mínimo 1 fruta diaria + frutos secos</div></div>
+      <div class="rule"><div class="rule-num">4</div><div>Cereales siempre con vegetal o legumbre</div></div>
+      <div class="rule"><div class="rule-num">5</div><div>2 L de agua/día — botella térmica visible</div></div>
+      <div class="rule"><div class="rule-num">6</div><div>Pasta integral en vez de blanca</div></div>
+      <div class="rule"><div class="rule-num">7</div><div>Cortar fiambres y procesados</div></div>
+      <div class="rule"><div class="rule-num">8</div><div>Lavandina apta para agua en vegetales crudos</div></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Estructura del día</h2>
+  <div class="structure">
+    <div class="meal-slot">
+      <div class="icon">☕</div>
+      <div class="name">Desayuno</div>
+      <div class="time">7:30</div>
+    </div>
+    <div class="meal-slot">
+      <div class="icon">🍎</div>
+      <div class="name">Colación</div>
+      <div class="time">10:30 – 11:00</div>
+    </div>
+    <div class="meal-slot">
+      <div class="icon">🥗</div>
+      <div class="name">Almuerzo</div>
+      <div class="time">13:00</div>
+    </div>
+    <div class="meal-slot">
+      <div class="icon">🍵</div>
+      <div class="name">Merienda</div>
+      <div class="time">17:00</div>
+    </div>
+    <div class="meal-slot">
+      <div class="icon">🍽️</div>
+      <div class="name">Cena</div>
+      <div class="time">21:00</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">7 días</h2>
+  <div class="days">
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">L</div><div class="day-name">Lunes</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas integrales + queso crema + huevo duro picado + café cortado</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Manzana cortada + 6 almendras</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda → Pechuga de pollo + arroz integral con lentejas</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Omelette (huevo + queso) + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Bife + ensalada de hojas verdes con tomate</div></div>
+    </div>
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">M</div><div class="day-name">Martes</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas + queso crema + huevo duro + café</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Naranja en gajos + 4 nueces</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda → Pasta integral con salteado de morrón, cebolla y atún</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Tostada integral + palta + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Pollo al horno + puré de papa + ensalada chica</div></div>
+    </div>
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">X</div><div class="day-name">Miércoles</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas + queso crema + huevo + café</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Kiwi + puñado de almendras</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda → Milanesa casera al horno + arroz integral con garbanzos</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Omelette (huevo + pollo desmenuzado) + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Pescado al horno + ensalada completa (lechuga, tomate, zanahoria, remolacha)</div></div>
+    </div>
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">J</div><div class="day-name">Jueves</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas + queso crema + huevo + café</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Manzana + 6 nueces</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda → Cuadril a la plancha + puré de papa + lentejas salteadas</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Tostada integral + queso crema + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Omelette grande con verduras + ensalada</div></div>
+    </div>
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">V</div><div class="day-name">Viernes</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas + queso crema + huevo + café</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Frutillas + 8 almendras</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda → Pollo desmenuzado con arroz integral + tiritas de morrón salteado</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Omelette + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Pasta integral con salsa de tomate casera + atún + ensalada</div></div>
+    </div>
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">S</div><div class="day-name">Sábado</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas + queso crema + huevo + café</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Naranja + nueces</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda completa → Bife + papa al horno + garbanzos</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Tostadas integrales + palta + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Libre / social — hamburguesa simple si hay junta (sin doble/triple)</div></div>
+    </div>
+
+    <div class="day">
+      <div class="day-header"><div class="day-num">D</div><div class="day-name">Domingo</div></div>
+      <div class="meal"><div class="meal-label">Desayuno</div><div class="meal-content">Tostadas + queso crema + huevo + café</div></div>
+      <div class="meal"><div class="meal-label">Colación</div><div class="meal-content">Manzana + frutos secos</div></div>
+      <div class="meal"><div class="meal-label">Almuerzo</div><div class="meal-content">Ensalada cruda → Pollo al horno + arroz integral con lentejas</div></div>
+      <div class="meal"><div class="meal-label">Merienda</div><div class="meal-content">Omelette con queso + mate</div></div>
+      <div class="meal"><div class="meal-label">Cena</div><div class="meal-content">Pescado + ensalada + puré</div></div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Lista de compras semanal</h2>
+  <div class="shopping">
+    <div class="shopping-grid">
+      <div class="shop-cat">
+        <h3>Proteínas</h3>
+        <ul>
+          <li>Pechuga de pollo (1 kg)</li>
+          <li>Patamuslo (1 kg)</li>
+          <li>Bife / cuadril (500 g)</li>
+          <li>Pescado filetes (500 g)</li>
+          <li>Atún en lata (2-3)</li>
+          <li>Huevos (1 doc + 6)</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Cereales</h3>
+        <ul>
+          <li>Pan integral</li>
+          <li>Arroz integral</li>
+          <li>Pasta integral</li>
+          <li>Avena (opcional)</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Legumbres</h3>
+        <ul>
+          <li>Lentejas</li>
+          <li>Garbanzos</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Vegetales</h3>
+        <ul>
+          <li>Lechuga, zanahoria, repollo</li>
+          <li>Tomate, morrón rojo, cebolla</li>
+          <li>Remolacha, papa, palta</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Frutas</h3>
+        <ul>
+          <li>Manzanas (3-4)</li>
+          <li>Naranjas (2-3)</li>
+          <li>Kiwis (2)</li>
+          <li>Frutillas (1 caja)</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Frutos secos</h3>
+        <ul>
+          <li>Almendras</li>
+          <li>Nueces</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Lácteos</h3>
+        <ul>
+          <li>Queso crema</li>
+          <li>Leche descremada</li>
+        </ul>
+      </div>
+      <div class="shop-cat">
+        <h3>Otros</h3>
+        <ul>
+          <li>Aceite de oliva</li>
+          <li>Lavandina apta para agua</li>
+          <li>Botella térmica</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pending">
+    <h2>Pendiente para R2 con Sofía</h2>
+    <ul>
+      <li>Cantidades exactas en gramos por comida (según altura y peso medidos)</li>
+      <li>Si suma suplemento de proteína al arrancar gimnasio</li>
+      <li>Ajustar colación los días que sale temprano con Oli (12 hs)</li>
+      <li>Hacer análisis de sangre y medir altura antes de la próxima consulta</li>
+    </ul>
+  </div>
+
+  <footer>
+    Plan semanal · Andrés Linares · Reunión 1 con Sofía Benassati · 22 May 2026
+  </footer>
+
+</div>
+</body>
+</html>
